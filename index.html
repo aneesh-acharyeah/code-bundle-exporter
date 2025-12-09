@@ -5,7 +5,15 @@
     <title>Code Bundle Exporter</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-
+    <!-- Add this in the <head> section for better fonts -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <!-- js-beautify (for code formatting) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js"></script>
@@ -30,12 +38,14 @@
         </div>
 
         <div class="header-actions">
+          <!-- Update the theme toggle button in header -->
           <button
             id="themeToggle"
             class="icon-button"
             title="Toggle dark / light mode"
+            aria-label="Toggle theme"
           >
-            🌙
+            <i class="theme-icon">🌙</i>
           </button>
         </div>
       </header>
@@ -44,15 +54,20 @@
         <!-- LEFT PANEL: Controls -->
         <section class="panel panel-left">
           <div id="dropZone" class="drop-zone">
+            <input type="file" id="fileInput" multiple class="file-input" />
+
+            <!-- hidden folder chooser -->
             <input
               type="file"
-              id="fileInput"
+              id="folderInput"
               multiple
-              class="file-input"
               webkitdirectory
+              hidden
             />
             <div class="drop-zone-inner">
-              <div class="drop-icon">📂</div>
+              <div class="drop-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
               <p class="drop-title">Drop your code / text files here</p>
               <p class="drop-subtitle">or click to browse</p>
               <p class="drop-hint">

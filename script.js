@@ -23,6 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.getElementById("themeToggle");
 
   const labelModeRadios = document.querySelectorAll('input[name="labelMode"]');
+const folderInput = document.getElementById("folderInput");
+
+folderInput.addEventListener("change", (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length) handleFiles(files);
+  folderInput.value = "";
+});
 
   // jsPDF global
   const { jsPDF } = window.jspdf || {};
@@ -615,3 +622,64 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 });
+
+    // Add loading state for exports
+function showLoading(message = "Exporting...") {
+  const overlay = document.createElement("div");
+  overlay.className = "loading-overlay";
+  overlay.id = "loadingOverlay";
+  overlay.innerHTML = `
+    <div class="loading-spinner"></div>
+    <p>${message}</p>
+  `;
+  document.body.appendChild(overlay);
+  overlay.style.display = "flex";
+}
+
+function hideLoading() {
+  const overlay = document.getElementById("loadingOverlay");
+  if (overlay) {
+    overlay.style.display = "none";
+    setTimeout(() => overlay.remove(), 300);
+  }
+}
+
+// Wrap export functions with loading states
+const originalExportPdf = exportPdfBtn.onclick;
+exportPdfBtn.onclick = async function() {
+  showLoading("Generating PDF...");
+  try {
+    await originalExportPdf?.();
+  } finally {
+    setTimeout(hideLoading, 500);
+  }
+};
+
+// Add keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  // Ctrl/Cmd + E to focus file input
+  if ((e.ctrlKey || e.metaKey) && e.key === "e") {
+    e.preventDefault();
+    fileInput.click();
+  }
+  
+  // Ctrl/Cmd + D to toggle theme
+  if ((e.ctrlKey || e.metaKey) && e.key === "d") {
+    e.preventDefault();
+    themeToggle.click();
+  }
+  
+  // Escape to clear selection
+  if (e.key === "Escape") {
+    const active = document.activeElement;
+    if (active && active.blur) active.blur();
+  }
+});
+
+// Add file card animation on load
+setTimeout(() => {
+  document.querySelectorAll(".file-card").forEach((card, i) => {
+    card.style.animationDelay = `${i * 50}ms`;
+    card.classList.add("fade-in");
+  });
+}, 100);
