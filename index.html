@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Code Bundle Exporter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- js-beautify (for code formatting) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-html.min.js"></script>
+
+    <!-- jsPDF (for PDF export) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- docx (for DOCX export) -->
+    <script src="https://unpkg.com/docx@8.2.2/build/index.iife.js"></script>
+
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="app-header">
+        <div class="app-title-group">
+          <h1>Code Bundle Exporter</h1>
+          <p class="subtitle">
+            Upload files → Beautify → Export as PDF / DOCX → Paste into AI tools
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-button"
+            title="Toggle dark / light mode"
+          >
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- LEFT PANEL: Controls -->
+        <section class="panel panel-left">
+          <div id="dropZone" class="drop-zone">
+            <input
+              type="file"
+              id="fileInput"
+              multiple
+              class="file-input"
+              webkitdirectory
+            />
+            <div class="drop-zone-inner">
+              <div class="drop-icon">📂</div>
+              <p class="drop-title">Drop your code / text files here</p>
+              <p class="drop-subtitle">or click to browse</p>
+              <p class="drop-hint">
+                Supports: .js, .ts, .html, .css, .json, .py, .php, .txt, .md and
+                more
+              </p>
+            </div>
+          </div>
+
+          <div class="controls-group">
+            <h2 class="section-title">Options</h2>
+            <div class="options-grid">
+              <label class="option-item label-mode-option">
+                <span>File label</span>
+                <div class="pill-radio-group">
+                  <label class="pill-radio">
+                    <input type="radio" name="labelMode" value="name" checked />
+                    <span>Name</span>
+                  </label>
+                  <label class="pill-radio">
+                    <input type="radio" name="labelMode" value="path" />
+                    <span>Path</span>
+                  </label>
+                </div>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="beautifyToggle" checked />
+                <span>Beautify code automatically</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="lineNumbersToggle" checked />
+                <span>Show line numbers (preview only)</span>
+              </label>
+
+              <label class="option-item font-size-option">
+                <span>Preview font size</span>
+                <select id="fontSizeSelect">
+                  <option value="12">12px</option>
+                  <option value="14" selected>14px</option>
+                  <option value="16">16px</option>
+                  <option value="18">18px</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="controls-group">
+            <h2 class="section-title">Actions</h2>
+            <div class="buttons-row">
+              <button id="exportPdfBtn" class="btn primary">
+                Export as PDF
+              </button>
+              <button id="exportDocxBtn" class="btn secondary">
+                Export as DOCX
+              </button>
+            </div>
+            <div class="buttons-row">
+              <button id="exportTxtBtn" class="btn secondary">
+                Export as TXT
+              </button>
+              <button id="copyAllBtn" class="btn ghost">
+                Copy all as text
+              </button>
+              <button id="clearBtn" class="btn danger-ghost">
+                Clear all files
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-group stats-card" id="statsCard">
+            <div class="stats-item">
+              <span class="stats-label">Files</span>
+              <span class="stats-value" id="statsFiles">0</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">Total lines</span>
+              <span class="stats-value" id="statsLines">0</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">Total characters</span>
+              <span class="stats-value" id="statsChars">0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: Preview -->
+        <section class="panel panel-right">
+          <div class="preview-header">
+            <h2 class="section-title">Preview</h2>
+            <span id="previewHint" class="preview-hint">
+              Files will appear here after upload.
+            </span>
+          </div>
+
+          <div id="filesList" class="files-list">
+            <!-- File cards rendered here by JS -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small
+          >Built for fast code export to AI tools. All processing is done in
+          your browser (no server).</small
+        >
+      </footer>
+    </div>
+  </body>
+</html>
